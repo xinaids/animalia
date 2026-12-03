@@ -6,6 +6,7 @@ import ifrs.ibiruba.animalia.repository.PetRepository;
 import ifrs.ibiruba.animalia.repository.TutorRepository;
 import ifrs.ibiruba.animalia.service.PetService;
 import ifrs.ibiruba.animalia.util.Dialogos;
+import ifrs.ibiruba.animalia.util.FormatoUtil;
 import ifrs.ibiruba.animalia.util.TextoUtil;
 import javafx.animation.PauseTransition;
 import javafx.beans.binding.Bindings;
@@ -23,9 +24,6 @@ import javafx.util.Duration;
 import javafx.util.StringConverter;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -35,8 +33,6 @@ import java.util.function.Predicate;
 public class PetController {
 
     private static final String TODAS_ESPECIES = "Todas as espécies";
-    private static final DateTimeFormatter FORMATO_DATA =
-        DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     // Lista
     @FXML private Label     totalLabel;
@@ -166,19 +162,7 @@ public class PetController {
             @Override public Tutor fromString(String s) { return null; }
         });
 
-        nascimentoPicker.setConverter(new StringConverter<>() {
-            @Override public String toString(LocalDate d) {
-                return d == null ? "" : FORMATO_DATA.format(d);
-            }
-            @Override public LocalDate fromString(String s) {
-                try {
-                    return (s == null || s.isBlank()) ? null : LocalDate.parse(s.trim(), FORMATO_DATA);
-                } catch (DateTimeParseException e) {
-                    return null; // texto inválido é tratado ao salvar (lerDataNascimento)
-                }
-            }
-        });
-        nascimentoPicker.setPromptText("dd/mm/aaaa");
+        FormatoUtil.configurarDatePicker(nascimentoPicker);
         // Datas futuras ficam desabilitadas no calendário.
         nascimentoPicker.setDayCellFactory(picker -> new DateCell() {
             @Override
@@ -305,15 +289,7 @@ public class PetController {
 
     /** Lê a data digitada (ou escolhida no calendário); vazio = sem data. */
     private LocalDate lerDataNascimento() {
-        String texto = nascimentoPicker.getEditor().getText();
-        if (texto == null || texto.isBlank()) {
-            return nascimentoPicker.getValue();
-        }
-        try {
-            return LocalDate.parse(texto.trim(), FORMATO_DATA);
-        } catch (DateTimeParseException e) {
-            throw new IllegalArgumentException("Data de nascimento inválida. Use o formato dd/mm/aaaa.");
-        }
+        return FormatoUtil.lerData(nascimentoPicker, "Data de nascimento");
     }
 
     // ─── Auxiliares ────────────────────────────────────────────

@@ -40,8 +40,17 @@ public final class Dialogos {
      */
     public static boolean confirmar(Alert.AlertType tipoAlerta, String titulo, String cabecalho,
                                     String conteudo, String textoAcao) {
+        return confirmar(tipoAlerta, titulo, cabecalho, conteudo, textoAcao, "Cancelar");
+    }
+
+    /**
+     * Igual a {@link #confirmar(Alert.AlertType, String, String, String, String)}, com o texto
+     * do botão de desistir configurável (ex.: "Voltar" quando a ação já se chama "Cancelar agendamento").
+     */
+    public static boolean confirmar(Alert.AlertType tipoAlerta, String titulo, String cabecalho,
+                                    String conteudo, String textoAcao, String textoDesistir) {
         ButtonType acao     = new ButtonType(textoAcao, ButtonBar.ButtonData.OK_DONE);
-        ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType cancelar = new ButtonType(textoDesistir, ButtonBar.ButtonData.CANCEL_CLOSE);
 
         Alert alert = criar(tipoAlerta, titulo, cabecalho, conteudo);
         alert.getButtonTypes().setAll(cancelar, acao);

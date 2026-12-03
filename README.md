@@ -32,7 +32,7 @@ Desenvolver uma aplicação desktop para controle de agendamentos de serviços d
 - [x] CRUD de Tutores (busca por nome/CPF/telefone/e-mail, validação de CPF, contagem de pets e exclusão protegida)
 - [x] CRUD de Pets (busca e filtro por espécie, idade calculada, seleção de tutor, transferência entre tutores e exclusão protegida)
 - [x] CRUD de Serviços (listagem com busca, cadastro, edição, ativar/desativar e exclusão protegida)
-- [ ] Fluxo de agendamento (criar, editar, cancelar, concluir)
+- [x] Fluxo de agendamento (criar, editar, cancelar, concluir; preço congelado, conflito de horário por pet, filtros por período e status, aviso de atrasados)
 - [ ] Dashboard completo com filtros por período
 
 ## Tecnologias

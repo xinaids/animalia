@@ -2,6 +2,7 @@ package ifrs.ibiruba.animalia.model;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +40,8 @@ public class Agendamento {
     public LocalDateTime getDataHora()          { return dataHora; }
     public StatusAgendamento getStatus()        { return status; }
     public String getObservacoes()              { return observacoes; }
-    public BigDecimal getValorTotal()           { return valorTotal; }
+    /** O SQLite não preserva a escala decimal; normaliza para 2 casas. */
+    public BigDecimal getValorTotal()           { return valorTotal == null ? null : valorTotal.setScale(2, RoundingMode.HALF_UP); }
     public List<ItemAgendamento> getItens()     { return itens; }
 
     public void setPet(Pet pet)                         { this.pet = pet; }

@@ -6,11 +6,11 @@ package ifrs.ibiruba.animalia.util;
  * basta trocar o FXML do módulo correspondente.
  */
 public enum Modulo {
-    DASHBOARD    ("dashboard.fxml",  "Dashboard"),
-    AGENDAMENTOS ("construcao.fxml", "Agendamentos"),
-    TUTORES      ("tutores.fxml",    "Tutores"),
-    PETS         ("pets.fxml",       "Pets"),
-    SERVICOS     ("servicos.fxml",   "Serviços");
+    DASHBOARD    ("dashboard.fxml",    "Dashboard"),
+    AGENDAMENTOS ("agendamentos.fxml", "Agendamentos"),
+    TUTORES      ("tutores.fxml",      "Tutores"),
+    PETS         ("pets.fxml",         "Pets"),
+    SERVICOS     ("servicos.fxml",     "Serviços");
 
     private final String fxml;
     private final String titulo;

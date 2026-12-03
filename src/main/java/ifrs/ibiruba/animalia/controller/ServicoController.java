@@ -4,6 +4,7 @@ import ifrs.ibiruba.animalia.model.Servico;
 import ifrs.ibiruba.animalia.repository.ServicoRepository;
 import ifrs.ibiruba.animalia.service.ServicoService;
 import ifrs.ibiruba.animalia.util.Dialogos;
+import ifrs.ibiruba.animalia.util.FormatoUtil;
 import ifrs.ibiruba.animalia.util.TextoUtil;
 import javafx.animation.PauseTransition;
 import javafx.beans.binding.Bindings;
@@ -21,15 +22,12 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
 import java.math.BigDecimal;
-import java.text.NumberFormat;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
 
 public class ServicoController {
 
-    private static final NumberFormat MOEDA = NumberFormat.getCurrencyInstance(Locale.of("pt", "BR"));
     private static final PseudoClass  INATIVO = PseudoClass.getPseudoClass("inativo");
 
     // Lista
@@ -93,8 +91,8 @@ public class ServicoController {
         nomeColuna.setComparator(TextoUtil.comparadorNomes());
         descricaoColuna.setComparator(TextoUtil.comparadorNomes());
 
-        precoColuna.setCellFactory(col -> celulaFormatada(v -> MOEDA.format(v)));
-        duracaoColuna.setCellFactory(col -> celulaFormatada(ServicoController::formatarDuracao));
+        precoColuna.setCellFactory(col -> celulaFormatada(FormatoUtil::moeda));
+        duracaoColuna.setCellFactory(col -> celulaFormatada(FormatoUtil::duracao));
 
         tabela.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
 
@@ -303,12 +301,6 @@ public class ServicoController {
     private void mostrarStatus(String texto) {
         statusLabel.setText(texto);
         limparStatus.playFromStart();
-    }
-
-    static String formatarDuracao(int minutos) {
-        if (minutos < 60) return minutos + " min";
-        int h = minutos / 60, m = minutos % 60;
-        return m == 0 ? h + "h" : h + "h " + m + "min";
     }
 
     private static <T> TableCell<Servico, T> celulaFormatada(java.util.function.Function<T, String> formato) {
