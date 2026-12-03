@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ifrs.ibiruba.animalia.controller.PetController"
+            stylesheets="@../css/animalia.css">
+
+    <!-- Módulo exibido na área central de principal.fxml -->
+
+    <!-- Lista de pets -->
+    <center>
+        <VBox spacing="14">
+            <padding><Insets top="24" right="20" bottom="20" left="24"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Pets" styleClass="titulo"/>
+                    <Label fx:id="totalLabel" text="" styleClass="texto-secundario"/>
+                </VBox>
+                <Button fx:id="novoButton" text="+ Novo pet" styleClass="btn-primary" onAction="#novo"/>
+            </HBox>
+
+            <Label fx:id="semTutoresLabel" styleClass="mensagem-erro" wrapText="true"
+                   text="Cadastre um tutor antes de cadastrar pets (menu Cadastros → Tutores)."/>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <TextField fx:id="buscaField" promptText="Buscar por nome, espécie, raça ou tutor" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="especieFiltroCombo" prefWidth="170"/>
+            </HBox>
+
+            <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="nomeColuna"    text="Nome"    prefWidth="130"/>
+                    <TableColumn fx:id="especieColuna" text="Espécie" prefWidth="90"/>
+                    <TableColumn fx:id="racaColuna"    text="Raça"    prefWidth="110"/>
+                    <TableColumn fx:id="idadeColuna"   text="Idade"   prefWidth="100"/>
+                    <TableColumn fx:id="tutorColuna"   text="Tutor"   prefWidth="160"/>
+                </columns>
+                <placeholder>
+                    <Label fx:id="vazioLabel" text="Nenhum pet cadastrado." styleClass="texto-secundario"/>
+                </placeholder>
+            </TableView>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Button fx:id="editarButton"  text="Editar"  styleClass="btn-secundario" onAction="#editar"/>
+                <Button fx:id="excluirButton" text="Excluir" styleClass="btn-perigo"     onAction="#excluir"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusLabel" styleClass="mensagem-sucesso"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- Formulário (aparece ao clicar em Novo / Editar) -->
+    <right>
+        <VBox fx:id="formPainel" styleClass="painel-form" spacing="8" prefWidth="290" minWidth="290"
+              visible="false" managed="false">
+            <padding><Insets top="24" right="20" bottom="20" left="20"/></padding>
+
+            <Label fx:id="formTituloLabel" text="Novo pet" styleClass="titulo" style="-fx-font-size:16px;"/>
+
+            <Label text="Nome *" styleClass="rotulo"/>
+            <TextField fx:id="nomeField" promptText="Ex.: Rex"/>
+
+            <Label text="Espécie *" styleClass="rotulo"/>
+            <ComboBox fx:id="especieCombo" editable="true" maxWidth="Infinity" promptText="Escolha ou digite"/>
+
+            <Label text="Raça" styleClass="rotulo"/>
+            <TextField fx:id="racaField" promptText="Opcional"/>
+
+            <Label text="Data de nascimento" styleClass="rotulo"/>
+            <DatePicker fx:id="nascimentoPicker" maxWidth="Infinity"/>
+
+            <Label text="Tutor *" styleClass="rotulo"/>
+            <ComboBox fx:id="tutorCombo" maxWidth="Infinity" promptText="Selecione o tutor"/>
+
+            <Label fx:id="mensagemLabel" styleClass="mensagem-erro" wrapText="true"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="cancelarButton" text="Cancelar" styleClass="btn-secundario" onAction="#cancelar"/>
+                <Button fx:id="salvarButton"   text="Salvar"   styleClass="btn-primary"    onAction="#salvar"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>

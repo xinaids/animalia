@@ -9,7 +9,7 @@ public enum Modulo {
     DASHBOARD    ("dashboard.fxml",  "Dashboard"),
     AGENDAMENTOS ("construcao.fxml", "Agendamentos"),
     TUTORES      ("tutores.fxml",    "Tutores"),
-    PETS         ("construcao.fxml", "Pets"),
+    PETS         ("pets.fxml",       "Pets"),
     SERVICOS     ("servicos.fxml",   "Serviços");
 
     private final String fxml;
