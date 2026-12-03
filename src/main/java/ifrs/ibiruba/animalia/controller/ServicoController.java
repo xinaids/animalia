@@ -4,6 +4,7 @@ import ifrs.ibiruba.animalia.model.Servico;
 import ifrs.ibiruba.animalia.repository.ServicoRepository;
 import ifrs.ibiruba.animalia.service.ServicoService;
 import ifrs.ibiruba.animalia.util.Dialogos;
+import ifrs.ibiruba.animalia.util.TextoUtil;
 import javafx.animation.PauseTransition;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleObjectProperty;
@@ -89,8 +90,8 @@ public class ServicoController {
         duracaoColuna.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getDuracaoMinutos()));
         statusColuna.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isAtivo() ? "Ativo" : "Inativo"));
 
-        nomeColuna.setComparator(ServicoRepository.comparadorNomes());
-        descricaoColuna.setComparator(ServicoRepository.comparadorNomes());
+        nomeColuna.setComparator(TextoUtil.comparadorNomes());
+        descricaoColuna.setComparator(TextoUtil.comparadorNomes());
 
         precoColuna.setCellFactory(col -> celulaFormatada(v -> MOEDA.format(v)));
         duracaoColuna.setCellFactory(col -> celulaFormatada(ServicoController::formatarDuracao));

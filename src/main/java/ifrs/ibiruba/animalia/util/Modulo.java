@@ -8,7 +8,7 @@ package ifrs.ibiruba.animalia.util;
 public enum Modulo {
     DASHBOARD    ("dashboard.fxml",  "Dashboard"),
     AGENDAMENTOS ("construcao.fxml", "Agendamentos"),
-    TUTORES      ("construcao.fxml", "Tutores"),
+    TUTORES      ("tutores.fxml",    "Tutores"),
     PETS         ("construcao.fxml", "Pets"),
     SERVICOS     ("servicos.fxml",   "Serviços");
 

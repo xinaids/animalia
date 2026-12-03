@@ -29,7 +29,7 @@ Desenvolver uma aplicação desktop para controle de agendamentos de serviços d
 - [x] CSS com identidade visual teal/escuro/amarelo
 
 ### Próxima etapa
-- [ ] CRUD de Tutores
+- [x] CRUD de Tutores (busca por nome/CPF/telefone/e-mail, validação de CPF, contagem de pets e exclusão protegida)
 - [ ] CRUD de Pets
 - [x] CRUD de Serviços (listagem com busca, cadastro, edição, ativar/desativar e exclusão protegida)
 - [ ] Fluxo de agendamento (criar, editar, cancelar, concluir)
